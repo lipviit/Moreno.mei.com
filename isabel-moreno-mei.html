@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Isabel Moreno | Especialista em MEI</title>
+  <meta name="description" content="Especialista em abertura de MEI, declaração de impostos, emissão de notas fiscais, acordos e encerramento de MEI. Processo rápido, seguro e humanizado." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0d14;
+      --bg2: #111520;
+      --card: #161b27;
+      --card2: #1c2333;
+      --blue: #3b82f6;
+      --blue-light: #60a5fa;
+      --blue-dark: #1d4ed8;
+      --green: #22c55e;
+      --text: #ffffff;
+      --muted: #8b9cb8;
+      --border: rgba(59,130,246,0.15);
+      --gold: #f59e0b;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Sora', sans-serif; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(10,13,20,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 20px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Sora', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .nav-logo .icon {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, var(--blue-dark), var(--blue));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .nav-logo span { color: var(--blue-light); }
+
+    .nav-toggle {
+      background: none;
+      border: none;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+
+    .nav-menu {
+      display: none;
+      position: fixed;
+      top: 64px; left: 0; right: 0;
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 99;
+    }
+
+    .nav-menu.open { display: flex; }
+
+    .nav-menu a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    .nav-menu a:last-child { border-bottom: none; }
+
+    /* ── SECTIONS ── */
+    section { padding: 80px 20px; }
+
+    .container { max-width: 480px; margin: 0 auto; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 90px;
+      background: radial-gradient(ellipse at 30% 20%, rgba(59,130,246,0.12) 0%, transparent 60%),
+                  radial-gradient(ellipse at 80% 80%, rgba(29,78,216,0.08) 0%, transparent 50%),
+                  var(--bg);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 50px;
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      margin-bottom: 28px;
+    }
+
+    .status-dot {
+      width: 8px; height: 8px;
+      background: var(--green);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.3); }
+    }
+
+    .hero-title {
+      font-size: 2.4rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .hero-title .accent { color: var(--blue-light); }
+
+    .hero-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 36px;
+      line-height: 1.7;
+    }
+
+    .btn-green {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--green);
+      color: #fff;
+      font-family: 'Sora', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 16px 24px;
+      border-radius: 50px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 24px rgba(34,197,94,0.35);
+      margin-bottom: 14px;
+    }
+
+    .btn-green:hover { transform: translateY(-2px); box-shadow: 0 6px 30px rgba(34,197,94,0.45); }
+
+    .btn-outline {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+      font-family: 'Sora', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 14px 24px;
+      border-radius: 50px;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.15);
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-bottom: 32px;
+    }
+
+    .btn-outline:hover { background: rgba(255,255,255,0.1); }
+
+    .hero-badges {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 40px;
+    }
+
+    .hero-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .hero-badge .icon-sm { color: var(--blue-light); font-size: 16px; }
+
+    .stars { color: var(--gold); font-size: 18px; letter-spacing: 2px; }
+
+    .hero-stars-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 32px;
+      font-size: 0.9rem;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+      margin-top: 20px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat { text-align: center; }
+    .stat-num { font-family: 'Sora', sans-serif; font-size: 2rem; font-weight: 800; }
+    .stat-label { color: var(--muted); font-size: 0.75rem; line-height: 1.3; margin-top: 2px; }
+
+    /* ── FEATURES GRID ── */
+    .feat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .feat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 20px 12px;
+      background: var(--card);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .feat-icon {
+      width: 52px; height: 52px;
+      background: rgba(59,130,246,0.12);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    /* ── SECTION LABEL ── */
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: var(--blue-light);
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 1.9rem;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .section-title .accent { color: var(--blue-light); }
+
+    .section-desc {
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.9rem;
+      margin-bottom: 32px;
+      line-height: 1.7;
+    }
+
+    /* ── STEPS ── */
+    .step-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .step-num {
+      position: absolute;
+      right: 16px; top: 16px;
+      font-family: 'Sora', sans-serif;
+      font-size: 3rem;
+      font-weight: 800;
+      color: rgba(59,130,246,0.1);
+      line-height: 1;
+    }
+
+    .step-icon {
+      width: 56px; height: 56px;
+      background: rgba(59,130,246,0.12);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 14px;
+    }
+
+    .step-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; }
+    .step-card p { color: var(--muted); font-size: 0.85rem; line-height: 1.6; }
+
+    /* ── SERVICES ── */
+    #services { background: var(--bg2); }
+
+    .service-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .badge-popular {
+      position: absolute;
+      top: -12px; left: 50%; transform: translateX(-50%);
+      background: var(--blue);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 50px;
+    }
+
+    .service-icon {
+      width: 52px; height: 52px;
+      background: rgba(59,130,246,0.12);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 14px;
+    }
+
+    .service-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+    .service-card p { color: var(--muted); font-size: 0.85rem; line-height: 1.6; margin-bottom: 16px; }
+
+    .btn-service-blue {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--blue);
+      color: #fff;
+      font-family: 'Sora', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 10px 20px;
+      border-radius: 50px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-service-blue:hover { background: var(--blue-dark); }
+
+    .btn-service-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+      font-family: 'Sora', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 10px 20px;
+      border-radius: 50px;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.15);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-service-outline:hover { background: rgba(255,255,255,0.1); }
+
+    /* ── DIFFERENTIALS ── */
+    .diff-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+
+    .diff-icon {
+      width: 52px; height: 52px;
+      background: rgba(59,130,246,0.12);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 14px;
+    }
+
+    .diff-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+    .diff-card p { color: var(--muted); font-size: 0.85rem; line-height: 1.6; }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials { background: var(--bg2); }
+
+    .test-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+
+    .test-stars { color: var(--gold); font-size: 16px; margin-bottom: 12px; }
+    .test-text { font-style: italic; color: var(--muted); font-size: 0.88rem; line-height: 1.7; margin-bottom: 16px; }
+
+    .test-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Sora', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      background: linear-gradient(135deg, var(--blue-dark), var(--blue));
+    }
+
+    .test-author-info strong { display: block; font-size: 0.9rem; }
+    .test-author-info span { color: var(--muted); font-size: 0.78rem; }
+
+    /* ── FAQ ── */
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 20px;
+      background: var(--card);
+      border: none;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      gap: 12px;
+      transition: background 0.2s;
+    }
+
+    .faq-q:hover { background: var(--card2); }
+
+    .faq-q .faq-icon {
+      min-width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--card2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: transform 0.3s;
+    }
+
+    .faq-item.open .faq-q { color: var(--blue-light); }
+    .faq-item.open .faq-icon { transform: rotate(180deg); }
+
+    .faq-a {
+      display: none;
+      padding: 0 20px 18px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.7;
+      background: var(--card);
+    }
+
+    .faq-item.open .faq-a { display: block; }
+
+    /* ── CTA ── */
+    #cta {
+      background: radial-gradient(ellipse at 50% 0%, rgba(59,130,246,0.18) 0%, transparent 70%), var(--bg);
+      text-align: center;
+    }
+
+    .urgency-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245,158,11,0.12);
+      border: 1px solid rgba(245,158,11,0.3);
+      color: var(--gold);
+      border-radius: 50px;
+      padding: 6px 16px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    #cta h2 { font-size: 2rem; font-weight: 800; margin-bottom: 16px; }
+    #cta p { color: var(--muted); font-size: 0.9rem; margin-bottom: 32px; line-height: 1.7; }
+
+    .cta-checks {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px 20px;
+      margin-top: 20px;
+    }
+
+    .cta-check {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.83rem;
+      color: var(--green);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      padding: 32px 20px;
+      text-align: center;
+    }
+
+    footer .footer-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: 'Sora', sans-serif;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    footer .footer-logo .icon {
+      width: 34px; height: 34px;
+      background: linear-gradient(135deg, var(--blue-dark), var(--blue));
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    footer p { color: var(--muted); font-size: 0.82rem; line-height: 1.7; }
+    footer .footer-copy { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.78rem; color: rgba(139,156,184,0.6); }
+
+    /* ── WHATSAPP FLOAT ── */
+    .wa-float {
+      position: fixed;
+      bottom: 24px; right: 20px;
+      z-index: 200;
+      width: 56px; height: 56px;
+      background: var(--green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      box-shadow: 0 4px 20px rgba(34,197,94,0.45);
+      text-decoration: none;
+      animation: float 3s ease-in-out infinite;
+      transition: transform 0.2s;
+    }
+
+    .wa-float:hover { transform: scale(1.1); }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* ── FADE IN ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    @media (min-width: 600px) {
+      .hero-title { font-size: 2.8rem; }
+      .section-title { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="icon">🛡️</div>
+    Isabel <span>Moreno</span>
+  </div>
+  <button class="nav-toggle" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="nav-menu" id="navMenu">
+  <a href="#como-funciona" onclick="closeMenu()">Como Funciona</a>
+  <a href="#services" onclick="closeMenu()">Serviços</a>
+  <a href="#diferenciais" onclick="closeMenu()">Diferenciais</a>
+  <a href="#testimonials" onclick="closeMenu()">Depoimentos</a>
+  <a href="#faq" onclick="closeMenu()">Dúvidas</a>
+  <a href="https://wa.me/5581971196633" target="_blank" onclick="closeMenu()" style="color:var(--green); font-weight:700;">💬 Falar no WhatsApp</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container">
+    <div class="status-badge fade-up">
+      <span class="status-dot"></span>
+      Atendimento disponível agora
+    </div>
+
+    <h1 class="hero-title fade-up">
+      Abra Seu MEI Sem<br>
+      <span class="accent">Dor de Cabeça</span><br>
+      e Regularize Seu Negócio em Tempo Recorde
+    </h1>
+
+    <p class="hero-desc fade-up">
+      Especialista em abertura de MEI, declaração de impostos, emissão de notas fiscais, acordos e encerramento de MEI. Processo rápido, seguro e com atendimento humanizado do início ao fim.
+    </p>
+
+    <a href="https://wa.me/5581971196633" target="_blank" class="btn-green fade-up">
+      💬 Falar no WhatsApp Agora
+    </a>
+    <a href="#como-funciona" class="btn-outline fade-up">
+      ▶ Ver Como Funciona
+    </a>
+
+    <div class="hero-stars-row fade-up">
+      <span class="stars">★★★★★</span>
+      <span style="color:var(--muted); font-size:0.85rem;">5.0 no Google</span>
+    </div>
+
+    <div class="hero-badges fade-up">
+      <div class="hero-badge"><span class="icon-sm">✅</span> 100% Seguro e Legal</div>
+      <div class="hero-badge"><span class="icon-sm">🕐</span> Resposta em Minutos</div>
+    </div>
+
+    <div class="stats-row fade-up">
+      <div class="stat">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Clientes Atendidos</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">5.0</div>
+        <div class="stat-label">Estrelas Google</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">4+</div>
+        <div class="stat-label">Anos de Experiência</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="como-funciona" style="background: var(--bg2);">
+  <div class="container">
+    <div class="section-label fade-up">PROCESSO SIMPLIFICADO</div>
+    <h2 class="section-title fade-up">Como Funciona</h2>
+    <p class="section-desc fade-up">Quatro passos simples para colocar seu MEI em dia. Sem complicação, sem estresse.</p>
+
+    <div class="step-card fade-up">
+      <div class="step-num">01</div>
+      <div class="step-icon">💬</div>
+      <h3>Você Entra em Contato</h3>
+      <p>Nos chama pelo WhatsApp ou preenche o formulário. Responderemos em minutos.</p>
+    </div>
+
+    <div class="step-card fade-up">
+      <div class="step-num">02</div>
+      <div class="step-icon">📋</div>
+      <h3>Enviamos Orientação</h3>
+      <p>Analisamos sua situação e enviamos um passo a passo personalizado para você.</p>
+    </div>
+
+    <div class="step-card fade-up">
+      <div class="step-num">03</div>
+      <div class="step-icon">⚙️</div>
+      <h3>Resolvemos Tudo</h3>
+      <p>Cuidamos da papelada, declarações, notas fiscais ou acordos. Você não precisa se preocupar com a burocracia.</p>
+    </div>
+
+    <div class="step-card fade-up">
+      <div class="step-num">04</div>
+      <div class="step-icon">🎯</div>
+      <h3>Seu Negócio Pronto</h3>
+      <p>Tudo resolvido com segurança. Seu MEI em dia, seu negócio funcionando sem problemas com o fisco.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="services">
+  <div class="container">
+    <div class="section-label fade-up">NOSSOS SERVIÇOS</div>
+    <h2 class="section-title fade-up">Serviços para <span class="accent">Seu Negócio</span></h2>
+    <p class="section-desc fade-up">Do início ao fim, cuidamos de tudo que seu MEI precisa para funcionar dentro da lei.</p>
+
+    <div class="service-card fade-up" style="margin-top: 20px;">
+      <span class="badge-popular">MAIS POPULAR</span>
+      <div class="service-icon">🖥️</div>
+      <h3>Abertura de MEI</h3>
+      <p>Abra seu MEI de forma simples e rápida. Orientamos em todo o processo para você começar seu negócio legalizado sem burocracia.</p>
+      <a href="https://wa.me/5581971196633?text=Olá! Quero abrir meu MEI." target="_blank" class="btn-service-blue">Abrir MEI →</a>
+    </div>
+
+    <div class="service-card fade-up">
+      <div class="service-icon">📄</div>
+      <h3>Declaração de Impostos</h3>
+      <p>Fazemos sua declaração anual de faturamento do MEI (DASN-SIMEI) e outras obrigações fiscais com praticidade e segurança.</p>
+      <a href="https://wa.me/5581971196633?text=Olá! Preciso fazer minha declaração de impostos." target="_blank" class="btn-service-outline">Fazer Declaração →</a>
+    </div>
+
+    <div class="service-card fade-up">
+      <div class="service-icon">🧾</div>
+      <h3>Emissão de Notas Fiscais</h3>
+      <p>Emitimos notas fiscais de serviço e de produto para seu MEI. Documentação correta para seus clientes e controle fiscal.</p>
+      <a href="https://wa.me/5581971196633?text=Olá! Preciso emitir notas fiscais." target="_blank" class="btn-service-outline">Emitir Notas →</a>
+    </div>
+
+    <div class="service-card fade-up">
+      <div class="service-icon">🤝</div>
+      <h3>Acordos e Negociações</h3>
+      <p>Assessoria para acordos com fornecedores, clientes e resolução de pendências. Negocie com segurança jurídica.</p>
+      <a href="https://wa.me/5581971196633?text=Olá! Preciso de ajuda com acordos." target="_blank" class="btn-service-outline">Fazer Acordo →</a>
+    </div>
+
+    <div class="service-card fade-up">
+      <div class="service-icon">❌</div>
+      <h3>Encerramento de MEI</h3>
+      <p>Feche seu MEI de forma correta e evite problemas futuros com a Receita Federal. Orientação completa e rápida.</p>
+      <a href="https://wa.me/5581971196633?text=Olá! Quero encerrar meu MEI." target="_blank" class="btn-service-outline">Encerrar MEI →</a>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section id="diferenciais" style="background: var(--bg2);">
+  <div class="container">
+    <div class="section-label fade-up">POR QUE NOS ESCOLHER</div>
+    <h2 class="section-title fade-up">Diferenciais que <span class="accent">Fazem a Diferença</span></h2>
+    <p class="section-desc fade-up">Não somos apenas mais uma empresa de serviços. Somos parceiros na tranquilidade do seu dia a dia e no crescimento do seu negócio.</p>
+
+    <div class="diff-card fade-up">
+      <div class="diff-icon">💙</div>
+      <h3>Atendimento Humanizado</h3>
+      <p>Você fala com pessoas reais, não robôs. Cada caso é tratado com atenção individual e explicações simples.</p>
+    </div>
+
+    <div class="diff-card fade-up">
+      <div class="diff-icon">⭐</div>
+      <h3>Especialista Experiente</h3>
+      <p>Anos de experiência em serviços empresariais, contabilidade e regularização de MEI. Conhecemos todos os detalhes.</p>
+    </div>
+
+    <div class="diff-card fade-up">
+      <div class="diff-icon">⚡</div>
+      <h3>Processo Rápido</h3>
+      <p>Resolvemos em dias o que levaria semanas. Tempo é dinheiro, e economizamos os dois pra você.</p>
+    </div>
+
+    <div class="diff-card fade-up">
+      <div class="diff-icon">🛡️</div>
+      <h3>Segurança Total</h3>
+      <p>Seus dados protegidos com criptografia. Processos 100% dentro da legalidade.</p>
+    </div>
+
+    <div class="diff-card fade-up">
+      <div class="diff-icon">👁️</div>
+      <h3>Transparência</h3>
+      <p>Sem taxas ocultas. Sem surpresas. Você sabe exatamente o que está pagando e por quê.</p>
+    </div>
+
+    <div class="diff-card fade-up">
+      <div class="diff-icon">🎧</div>
+      <h3>Suporte Completo</h3>
+      <p>Não te abandonamos depois da entrega. Suporte contínuo para todas as suas dúvidas.</p>
+    </div>
+
+    <!-- Mini grid de ícones -->
+    <div class="feat-grid fade-up" style="margin-top: 32px;">
+      <div class="feat-item">
+        <div class="feat-icon">⚡</div>
+        Atendimento Rápido
+      </div>
+      <div class="feat-item" style="border-color: var(--blue);">
+        <div class="feat-icon">🎧</div>
+        Suporte Especializado
+      </div>
+      <div class="feat-item">
+        <div class="feat-icon">✅</div>
+        Segurança Total
+      </div>
+      <div class="feat-item">
+        <div class="feat-icon">✔️</div>
+        Aprovação Rápida
+      </div>
+      <div class="feat-item">
+        <div class="feat-icon">💙</div>
+        Atendimento Humanizado
+      </div>
+      <div class="feat-item">
+        <div class="feat-icon">🏆</div>
+        Garantia de Suporte
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-label fade-up">DEPOIMENTOS</div>
+    <h2 class="section-title fade-up">O Que Nossos <span class="accent">Clientes Dizem</span></h2>
+    <p class="section-desc fade-up">Histórias reais de quem transformou seu negócio com nossa ajuda.</p>
+
+    <div class="test-card fade-up">
+      <div class="test-stars">★★★★★ 5.0</div>
+      <p class="test-text">"Abri meu MEI com a Isabel e foi super tranquilo. Em poucos dias já estava com meu CNPJ ativo e emitindo notas. O atendimento foi incrível, me senti realmente cuidada."</p>
+      <div class="test-author">
+        <div class="avatar">MC</div>
+        <div class="test-author-info">
+          <strong>Mariana Costa</strong>
+          <span>Manicure - MEI</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="test-card fade-up">
+      <div class="test-stars">★★★★★ 5.0</div>
+      <p class="test-text">"Sempre fazia minha declaração no susto e acabava pagando multa. A Isabel resolveu tudo pra mim e agora me avisa com antecedência. Profissionalismo impressionante!"</p>
+      <div class="test-author">
+        <div class="avatar">CM</div>
+        <div class="test-author-info">
+          <strong>Carlos Mendes</strong>
+          <span>Pedreiro - MEI</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="test-card fade-up">
+      <div class="test-stars">★★★★★ 5.0</div>
+      <p class="test-text">"Tinha uma dívida antiga e a Isabel me ajudou a negociar um acordo justo. Hoje meu CNPJ está limpo e consigo emitir notas sem problema. Indico demais!"</p>
+      <div class="test-author">
+        <div class="avatar">FL</div>
+        <div class="test-author-info">
+          <strong>Fernanda Lima</strong>
+          <span>Cabeleireira - MEI</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="background: var(--bg2);">
+  <div class="container">
+    <div class="section-label fade-up">DÚVIDAS FREQUENTES</div>
+    <h2 class="section-title fade-up">Tire Suas <span class="accent">Dúvidas</span></h2>
+    <p class="section-desc fade-up">Respostas claras para as perguntas mais comuns. Ainda tem dúvidas? Chama no WhatsApp!</p>
+
+    <div class="faq-item fade-up open">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Quanto tempo demora para abrir um MEI?
+        <span class="faq-icon">⌄</span>
+      </button>
+      <div class="faq-a">A abertura do MEI é feita no mesmo dia após o envio dos documentos. O CNPJ é gerado instantaneamente pelo portal gov.br. Caso haja alguma restrição, resolvemos juntos em poucos dias.</div>
+    </div>
+
+    <div class="faq-item fade-up">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Preciso sair de casa para fazer a declaração ou emitir notas?
+        <span class="faq-icon">⌄</span>
+      </button>
+      <div class="faq-a">Não! Todo o processo é feito 100% online. Você envia os documentos pelo WhatsApp e nós cuidamos de tudo. Rápido, simples e sem burocracia.</div>
+    </div>
+
+    <div class="faq-item fade-up">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        O suporte funciona como?
+        <span class="faq-icon">⌄</span>
+      </button>
+      <div class="faq-a">Nosso suporte é via WhatsApp, de segunda a sábado. Respondemos em minutos durante o horário comercial e sempre priorizamos resolver sua situação com agilidade.</div>
+    </div>
+
+    <div class="faq-item fade-up">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        O pagamento é seguro?
+        <span class="faq-icon">⌄</span>
+      </button>
+      <div class="faq-a">Sim! Aceitamos Pix, transferência e cartão. Enviamos comprovante de todos os serviços realizados. Transparência total em cada etapa.</div>
+    </div>
+
+    <div class="faq-item fade-up">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Vocês ajudam após abrir o MEI?
+        <span class="faq-icon">⌄</span>
+      </button>
+      <div class="faq-a">Com certeza! Oferecemos suporte contínuo para declarações anuais, emissão de notas, dúvidas sobre obrigações fiscais e muito mais. Você não fica sozinho.</div>
+    </div>
+
+    <div class="faq-item fade-up">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Posso falar diretamente no WhatsApp?
+        <span class="faq-icon">⌄</span>
+      </button>
+      <div class="faq-a">Sim! É a forma mais rápida de entrar em contato. Clique no botão verde e fale conosco agora mesmo. Respondemos em minutos!</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section id="cta">
+  <div class="container" style="text-align:center;">
+    <div class="fade-up" style="margin-bottom:24px;">
+      <span class="urgency-badge">🔥 Vagas limitadas este mês</span>
+    </div>
+    <h2 class="fade-up">Não Deixe Seu MEI<br><span class="accent">Sair do Papel Agora</span></h2>
+    <p class="fade-up" style="margin-bottom:32px;">Cada dia que passa é uma oportunidade perdida de estar regularizado. Regularize seu CNPJ, faça declarações em dia e opere seu negócio com segurança.</p>
+
+    <a href="https://wa.me/5581971196633" target="_blank" class="btn-green fade-up" style="max-width:360px; margin: 0 auto 14px;">
+      💬 Falar no WhatsApp
+    </a>
+
+    <div class="cta-checks fade-up">
+      <div class="cta-check">✓ Orçamento Gratuito</div>
+      <div class="cta-check">✓ Sem Compromisso</div>
+      <div class="cta-check">✓ Resposta em Minutos</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <div class="icon">🛡️</div>
+    Isabel <span style="color:var(--blue-light);">Moreno</span>
+  </div>
+  <p>Especialista em MEI — Abertura, Declarações, Notas Fiscais,<br>Acordos e Encerramento.</p>
+  <p style="margin-top:8px;">📧 contato@isabelmoreno.com.br &nbsp;|&nbsp; 💬 WhatsApp</p>
+  <div class="footer-copy">
+    © 2026 Isabel Moreno. Todos os direitos reservados.
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/5581971196633" target="_blank" class="wa-float" title="Falar no WhatsApp">
+  💬
+</a>
+
+<script>
+  // NAV MENU
+  function toggleMenu() {
+    document.getElementById('navMenu').classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('navMenu').classList.remove('open');
+  }
+
+  // FAQ TOGGLE
+  function toggleFaq(btn) {
+    const item = btn.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // SCROLL FADE IN
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Smooth close nav on outside click
+  document.addEventListener('click', e => {
+    const menu = document.getElementById('navMenu');
+    if (menu.classList.contains('open') && !menu.contains(e.target) && !e.target.closest('.nav-toggle')) {
+      menu.classList.remove('open');
+    }
+  });
+</script>
+</body>
+</html>
